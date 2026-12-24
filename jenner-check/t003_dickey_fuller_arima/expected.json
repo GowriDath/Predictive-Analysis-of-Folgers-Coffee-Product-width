@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-24T17:25:00Z",
+  "_captured_run_id": "r_9f9ef0f2f83e42bdaddd3a73138a3048",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TS2 has 60 observations and 2 variables.",
+    "NOTE: There were 60 observations read from the data set WORK.TS2.",
+    "NOTE: The data set WORK.TS3 has 60 observations and 5 variables.",
+    "NOTE: There were 60 observations read from the data set WORK.TS3."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

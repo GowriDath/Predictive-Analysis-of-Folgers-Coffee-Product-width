@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_brand_grouping",
+  "source_file": "ScannerData.sas",
+  "source_blob_sha": "3412b46a2d43ba6ec4e4086f8e130b6f07664819",
+  "source_commit": "2faa55c779719ef5e22f977128241ccfa280cbe2",
+  "notes": "Brand grouping from the first word of L5 (Quest_3 / q3_cat steps); sample SampleTest built in autoexec, script is lines 93-117 unchanged."
+}

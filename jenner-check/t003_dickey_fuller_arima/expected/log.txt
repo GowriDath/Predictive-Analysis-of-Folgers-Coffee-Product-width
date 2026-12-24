@@ -1,0 +1,70 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample stand-in for TS2 (weekly Folgers ground coffee sales) */
+3          data TS2;
+4            do Week = 1 to 60;
+5              TotDollars = 50000 + 150*Week + 4000*sin(Week/3) + 1500*mod(Week*7, 5);
+6              output;
+7            end;
+8          run;
+
+NOTE: The data set WORK.TS2 has 60 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+9
+10         * Creating a differenced variable;
+11         data TS3;
+12         set TS2;
+13         dTotDollars=dif(TotDollars);
+14         lTotDollars=lag(TotDollars);
+15         ldTotDollars=lag(dTotDollars);
+16         run;
+
+NOTE: There were 60 observations read from the data set WORK.TS2.
+NOTE: The data set WORK.TS3 has 60 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+17
+18         %let ylist = TotDollars;
+19         %let dylist = dTotDollars;
+20         %let time = week;
+21         %let lylist = lTotDollars;
+22         %let trend = trend;
+23         %let xlist = TotUnits WP WD WF;
+24
+25
+26
+27         proc means data=TS3;
+28         var &ylist &dylist &time;
+29         run;
+NOTE: There were 60 observations read from the data set WORK.TS3.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30         /*Durbin Watson Autocorrelation test*/
+31
+32         proc autoreg data=TS3;
+33            model TotDollars = Week/dwprob;
+34         run;
+NOTE: PROCEDURE AUTOREG used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+35         proc arima data=TS3;
+36         identify var=&ylist stationarity=(adf);
+37         run;
+38
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

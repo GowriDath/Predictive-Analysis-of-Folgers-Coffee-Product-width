@@ -1,0 +1,56 @@
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: TotDollars                                             
+
+                                         Number of Observations Read        52
+                                         Number of Observations Used        52
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   9   5208230    578692      2.68    0.0148
+                           Error                  42   9076296    216102                    
+                           Corrected Total        51  14284526                              
+
+                               Root MSE           464.86802    R-Square            0.3646
+                               Dependent Mean         16195    Adj R-Sq            0.2285
+                               Coeff Var            2.87046
+
+                                                  Parameter Estimates                                     
+
+                                       Parameter    Standard                      Standardized    Variance
+             Variable            DF     Estimate       Error   t Value  Pr > |t|      Estimate   Inflation
+             ------------  --------  -----------  ----------  --------  --------  ------------  ----------
+             Intercept            1  -4117.19269  6130.12831     -0.67    0.5055             0           0
+             Av_Price             1        12122       12945      0.94    0.3544       0.16679     2.09712
+             Av_Pcut              1        31482       26009      1.21    0.2329       0.80949    29.56315
+             Av_D                 1       102203       69992      1.46    0.1517       6.62109  1359.02741
+             Av_F                 1        20091       14092      1.43    0.1613       1.08169    38.04710
+             Tot_ounce            1     -0.74252     1.03873     -0.71    0.4787      -3.82464  1892.23188
+             TotUnits             1      9.92795    12.48851      0.79    0.4311       4.25853  1896.83156
+             Display_PCut         1      -610920      452618     -1.35    0.1843      -5.21681   987.43795
+             Display_Feat         1      -388967      278613     -1.40    0.1700      -5.45808  1010.32902
+             Dis_F_Pcut           1      2008015     1678201      1.20    0.2382       3.66317   619.54707
+
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     2
+
+                                                  The MEANS Procedure
+
+                Variable         N              Mean         Std Dev           Minimum           Maximum
+                ----------------------------------------------------------------------------------------
+                TotDollars      52     16194.9079192     529.2341073     14988.8855249     17187.0911624
+                Av_Price        52         0.2805566       0.0072820         0.2700171         0.2929654
+                Av_Pcut         52         0.1166667       0.0136083         0.1000000         0.1333333
+                Av_D            52         0.1314286       0.0342857         0.0800000         0.1828571
+                Av_F            52         0.1937500       0.0284936         0.1500000         0.2375000
+                Tot_ounce       52    109600.4253515    2726.0246277    104908.0952641    114406.7999164
+                TotUnits        52      9124.8751896     227.0116640      8736.0912720      9521.3999930
+                Display_PCut    52         0.0153663       0.0045193         0.0080000         0.0243810
+                Display_Feat    52         0.0253901       0.0074263         0.0130000         0.0411429
+                Dis_F_Pcut      52         0.0029712       0.0009655         0.0014571         0.0052476
+                ----------------------------------------------------------------------------------------
+
