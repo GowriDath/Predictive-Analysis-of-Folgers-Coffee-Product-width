@@ -1,0 +1,61 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample stand-in for hypo1_t5 (Folgers ground coffee in six chains) */
+3          data hypo1_t5;
+4            length Chain_size $5;
+5            do chain = 1 to 6;
+6              do Week = 1 to 12;
+7                if chain <= 3 then Chain_size = 'Large'; else Chain_size = 'Small';
+8                Avg_Feature = 0.10 + 0.02*chain + 0.01*mod(Week*chain, 5);
+9                Avg_Display = 0.05 + 0.015*chain + 0.01*mod(Week+chain, 4);
+10               WtdAvgPrice = 0.30 + 0.01*mod(Week*chain, 7) - 0.005*chain;
+11               output;
+12             end;
+13           end;
+14           drop chain;
+15         run;
+
+NOTE: The data set WORK.HYPO1_T5 has 72 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         proc ttest data=hypo1_t5;
+18         var Avg_Feature;
+19         class Chain_Size; run;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.13 seconds
+      
+
+20
+21         proc ttest data=hypo1_t5;
+22         var Avg_Display;
+23         class Chain_Size; run;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.13 seconds
+      
+
+24
+25         proc ttest data=hypo1_t5;
+26         var WtdAvgPrice;
+27         class Chain_Size; run;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.14 seconds
+      
+
+28
+29         proc means data =hypo1_t5;
+30         var WtdAvgPrice;
+31         class Chain_Size;
+32         run;
+NOTE: There were 72 observations read from the data set WORK.HYPO1_T5.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

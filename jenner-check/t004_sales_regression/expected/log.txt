@@ -1,0 +1,59 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample stand-in for Regression4 (weekly Folgers ground coffee aggregates) */
+3          data Regression4;
+4            length Brand7 $8;
+5            Brand7 = 'FOLGERS';
+6            do Week = 1 to 52;
+7              TotUnits = 9000 + 300*sin(Week/4) + 40*mod(Week*3, 7);
+8              Tot_ounce = TotUnits*12 + 25*mod(Week*5, 9);
+9              Av_Price = 0.28 + 0.01*cos(Week/5) + 0.001*mod(Week, 4);
+10             Av_Pcut = 0.10 + 0.05*mod(Week*2, 6)/6;
+11             Av_F = 0.15 + 0.1*mod(Week*3, 8)/8;
+12             Av_D = 0.08 + 0.12*mod(Week*5, 7)/7;
+13             TotDollars = 2000 + 1.5*TotUnits - 4000*Av_Price + 3000*Av_F + 2500*Av_D + 120*mod(Week*11, 13);
+14             output;
+15           end;
+16         run;
+
+NOTE: The data set WORK.REGRESSION4 has 52 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18         Data Regression5;
+19         set Regression4;
+20         Display_PCut= Av_D*Av_Pcut;
+21         Display_Feat= Av_D*Av_F;
+22         Dis_F_Pcut = Av_Pcut*Av_D*Av_F;
+23         run;
+
+NOTE: There were 52 observations read from the data set WORK.REGRESSION4.
+NOTE: The data set WORK.REGRESSION5 has 52 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+24
+25         proc reg data= Regression5;
+26         model TotDollars = Av_price Av_Pcut Av_D Av_F Tot_ounce TotUnits Display_PCut Display_Feat Dis_F_Pcut/vif stb;
+27         run;
+28
+29         proc means data=Regression5;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30         var TotDollars Av_price Av_Pcut Av_D Av_F Tot_ounce TotUnits Display_PCut Display_Feat Dis_F_Pcut;
+31         run;
+NOTE: There were 52 observations read from the data set WORK.REGRESSION5.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32

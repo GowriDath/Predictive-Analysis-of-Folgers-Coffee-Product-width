@@ -1,0 +1,104 @@
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     1
+
+                                                  The TTEST Procedure
+                                                 Variable:  Avg_Feature
+
+                 Chain_size  Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Large                            36    0.1603    0.0218   0.00364    0.1200    0.2000
+                 Small                            36    0.2139    0.0214   0.00357    0.1800    0.2600
+                 Diff (1-2)  Pooled                    -0.0536    0.0216   0.00510                    
+                 Diff (1-2)  Satterthwaite             -0.0536             0.00510                    
+
+                 Chain_size  Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Large                        0.1603    0.1529    0.1677    0.0218    0.0177    0.0285
+                 Small                        0.2139    0.2066    0.2211    0.0214    0.0174    0.0279
+                 Diff (1-2)  Pooled          -0.0536   -0.0638   -0.0434    0.0216    0.0186    0.0259
+                 Diff (1-2)  Satterthwaite   -0.0536   -0.0638   -0.0434                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            70    -10.52    <.0001
+                                 Satterthwaite  Unequal      69.973    -10.52    <.0001
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        35        35      1.04    0.9084
+
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     2
+
+                                                  The TTEST Procedure
+                                                 Variable:  Avg_Display
+
+                 Chain_size  Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Large                            36    0.0950    0.0168   0.00280    0.0650    0.1250
+                 Small                            36    0.1400    0.0168   0.00280    0.1100    0.1700
+                 Diff (1-2)  Pooled                    -0.0450    0.0168   0.00396                    
+                 Diff (1-2)  Satterthwaite             -0.0450             0.00396                    
+
+                 Chain_size  Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Large                        0.0950    0.0893    0.1007    0.0168    0.0136    0.0219
+                 Small                        0.1400    0.1343    0.1457    0.0168    0.0136    0.0219
+                 Diff (1-2)  Pooled          -0.0450   -0.0529   -0.0371    0.0168    0.0144    0.0202
+                 Diff (1-2)  Satterthwaite   -0.0450   -0.0529   -0.0371                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            70    -11.35    <.0001
+                                 Satterthwaite  Unequal          70    -11.35    <.0001
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        35        35      1.00    1.0000
+
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     3
+
+                                                  The TTEST Procedure
+                                                 Variable:  WtdAvgPrice
+
+                 Chain_size  Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Large                            36    0.3208    0.0193   0.00322    0.2850    0.3550
+                 Small                            36    0.3083    0.0197   0.00329    0.2700    0.3400
+                 Diff (1-2)  Pooled                     0.0125    0.0195   0.00460                    
+                 Diff (1-2)  Satterthwaite              0.0125             0.00460                    
+
+                 Chain_size  Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Large                        0.3208    0.3143    0.3274    0.0193    0.0157    0.0252
+                 Small                        0.3083    0.3017    0.3150    0.0197    0.0160    0.0257
+                 Diff (1-2)  Pooled           0.0125   0.00332    0.0217    0.0195    0.0168    0.0234
+                 Diff (1-2)  Satterthwaite    0.0125   0.00332    0.0217                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            70      2.72    0.0083
+                                 Satterthwaite  Unequal      69.973      2.72    0.0083
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        35        35      1.04    0.9080
+
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     4
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : WtdAvgPrice
+
+                                N
+                Chain_size    Obs     N            Mean         Std Dev         Minimum         Maximum
+                ---------------------------------------------------------------------------------------
+                Large          36    36       0.3208333       0.0193280       0.2850000       0.3550000
+
+                Small          36    36       0.3083333       0.0197122       0.2700000       0.3400000
+                ---------------------------------------------------------------------------------------
+

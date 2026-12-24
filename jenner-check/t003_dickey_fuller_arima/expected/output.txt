@@ -1,0 +1,74 @@
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     1
+
+                                                  The MEANS Procedure
+
+                  Variable        N             Mean         Std Dev          Minimum          Maximum
+                  ------------------------------------------------------------------------------------
+                  TotDollars     60    57722.7169164    4097.1892296    48414.3029013    66266.6866792
+                  dTotDollars    59      138.8644443    3828.6095826    -5676.7518837     4476.9944283
+                  Week           60       30.5000000      17.4642492        1.0000000       60.0000000
+                  ------------------------------------------------------------------------------------
+
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     2
+
+
+                                                 The AUTOREG Procedure
+                     Dependent Variable   TotDollars
+
+                    Ordinary Least Squares Estimates
+
+          SSE                  723770252    DFE                                       58
+          MSE                 12478797.4    Root MSE                          3532.53414
+          SBC                 1156.79971    AIC                               1152.61102
+          MAE                 2827.50379    AICC                              1152.82155
+          MAPE                4.94706298    HQC                               1154.24945
+                                            Total R-Square                        0.2692
+
+                  Durbin-Watson Statistics
+
+          Order        DW    Pr < DW    Pr > DW
+              1    1.1747     0.0002     0.9998
+
+          NOTE: Pr<DW is the p-value for testing positive autocorrelation, and Pr>DW is
+                the p-value for testing negative autocorrelation.
+
+                        Parameter Estimates
+
+                                              Standard              Approx
+          Variable        DF     Estimate        Error  t Value   Pr > |t|
+          ----------------------------------------------------------------
+          Intercept        1   54009.9033     923.6181    58.48     <.0001
+          Week             1     121.7316      26.3336     4.62     <.0001
+
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     3
+
+                                                  The ARIMA Procedure
+
+
+                                             Name of Variable = TotDollars  
+
+                                            Mean of Working Series  57722.72
+                                            Standard Deviation      4062.903
+                                            Number of Observations        60
+
+                                      Autocorrelation Check for White Noise                               
+
+                                                 --------------------Autocorrelations--------------------
+              To      Chi-                Pr >                                                            
+             Lag    Square        DF     ChiSq                                                            
+               6     69.26         6    <.0001     0.553     0.597     0.458     0.181     0.399    -0.083
+              12     80.96        12    <.0001    -0.053    -0.134    -0.287     0.048    -0.227    -0.036
+
+Augmented Dickey-Fuller Unit Root Tests
+
+Type         Lags         Rho  Pr < Rho     Tau  Pr < Tau       F    Pr > F
+Zero Mean       0      0.0162    0.6830    0.03    0.6887
+                1      0.0915    0.7009    0.35    0.7834
+                2      0.1105    0.7058    0.49    0.8192
+Single Mean     0    -25.5467    0.0012   -3.93    0.0034    7.76    0.0010
+                1     -7.6477    0.2197   -1.71    0.4236    1.56    0.6764
+                2     -5.8835    0.3403   -1.39    0.5824    1.13    0.7846
+Trend           0    -34.6646    0.0008   -4.82    0.0013   11.62    0.0010
+                1    -13.9731    0.1854   -2.55    0.3030    3.51    0.4836
+                2    -11.8566    0.2843   -2.20    0.4828    2.67    0.6481
+

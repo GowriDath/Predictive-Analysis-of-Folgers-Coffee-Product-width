@@ -1,0 +1,96 @@
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     1
+
+                                                               Brand_
+                   Obs    L5                        Dollars    test         Brand_F       Brand_M
+
+                     1    DUNKIN DONUTS                 7      DUNKIN
+                     2    FOLGERS BLACK SILK            9      FOLGERS      FOLGERS
+                     3    CHOCK FULL O NUTS            11      CHOCK
+                     4    EIGHT O CLOCK BEAN           13      EIGHT
+                     5    STARBUCKS HOUSE BLEND        15      STARBUCKS
+                     6    PRIVATE LABEL GROUND          6      PRIVATE
+                     7    MAXWELL HOUSE ORIGINAL        8      MAXWELL                 MAXWELL HOUSE
+                     8    FOLGERS CLASSIC ROAST        10      FOLGERS      FOLGERS
+                     9    DUNKIN DONUTS                12      DUNKIN
+                    10    FOLGERS BLACK SILK           14      FOLGERS      FOLGERS
+
+
+                   Obs       Brand_P        Brand_S        Brand_E            Brand_C         Brand_0
+
+                     1                                                                        OTHERS
+                     2
+                     3                                                   CHOCK FULL O NUTS
+                     4                                  EIGHT O CLOCK
+                     5                     STARBUCKS
+                     6    PRIVATE LABEL
+                     7
+                     8
+                     9                                                                        OTHERS
+                    10
+
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              Brand_F    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              FOLGERS          10      100.00            10       100.00
+
+                                                 Frequency Missing = 30
+
+                                                                     Cumulative    Cumulative
+                           Brand_M          Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           MAXWELL HOUSE           5      100.00             5       100.00
+
+                                                 Frequency Missing = 35
+
+                                                                     Cumulative    Cumulative
+                           Brand_P          Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           PRIVATE LABEL           5      100.00             5       100.00
+
+                                                 Frequency Missing = 35
+
+                                                                   Cumulative    Cumulative
+                             Brand_S      Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             STARBUCKS           5      100.00             5       100.00
+
+                                                 Frequency Missing = 35
+
+                                                                     Cumulative    Cumulative
+                           Brand_E          Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           EIGHT O CLOCK           5      100.00             5       100.00
+
+                                                 Frequency Missing = 35
+
+                                                                  Cumulative    Cumulative
+                              Brand_0    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              OTHERS            5      100.00             5       100.00
+
+                                                 Frequency Missing = 35
+
+                                                                       Cumulative    Cumulative
+                         Brand_C              Frequency     Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                         CHOCK FULL O NUTS           5      100.00             5       100.00
+
+                                                 Frequency Missing = 35
+                                                   The Jenner System             17:21 Thursday, December 24, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                         Brand7               Frequency     Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                         CHOCK FULL O NUTS           5       12.50             5        12.50
+                         EIGHT O CLOCK               5       12.50            10        25.00
+                         FOLGERS                    10       25.00            20        50.00
+                         MAXWELL HOUSE               5       12.50            25        62.50
+                         OTHERS                      5       12.50            30        75.00
+                         PRIVATE LABEL               5       12.50            35        87.50
+                         STARBUCKS                   5       12.50            40       100.00

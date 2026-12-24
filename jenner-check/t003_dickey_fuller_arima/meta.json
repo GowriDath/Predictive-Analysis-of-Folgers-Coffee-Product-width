@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_dickey_fuller_arima",
+  "source_file": "ScannerData.sas",
+  "source_blob_sha": "3412b46a2d43ba6ec4e4086f8e130b6f07664819",
+  "source_commit": "2faa55c779719ef5e22f977128241ccfa280cbe2",
+  "notes": "TS3 differencing/lag step, PROC MEANS, Durbin-Watson PROC AUTOREG and ADF PROC ARIMA; TS2 sample built in autoexec, script is lines 286-305 and 313-321 unchanged."
+}

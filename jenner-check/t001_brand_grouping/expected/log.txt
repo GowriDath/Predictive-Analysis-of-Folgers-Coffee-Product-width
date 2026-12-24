@@ -1,0 +1,96 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample stand-in for SampleTest (the output of PROC SURVEYSELECT on the merged scanner data) */
+3          data SampleTest;
+4            length L5 $40;
+5            do i = 1 to 40;
+6              k = mod(i*7, 8);
+7              if k = 0 then L5 = 'FOLGERS CLASSIC ROAST';
+8              else if k = 1 then L5 = 'MAXWELL HOUSE ORIGINAL';
+9              else if k = 2 then L5 = 'PRIVATE LABEL GROUND';
+10             else if k = 3 then L5 = 'STARBUCKS HOUSE BLEND';
+11             else if k = 4 then L5 = 'EIGHT O CLOCK BEAN';
+12             else if k = 5 then L5 = 'CHOCK FULL O NUTS';
+13             else if k = 6 then L5 = 'FOLGERS BLACK SILK';
+14             else L5 = 'DUNKIN DONUTS';
+15             Dollars = 5 + mod(i*13, 11);
+16             output;
+17           end;
+18           drop i k;
+19         run;
+
+NOTE: The data set WORK.SAMPLETEST has 40 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         data SampleTest;
+22         set SampleTest;
+23         Brand_test = scan(L5, 1);
+24         run;
+
+NOTE: There were 40 observations read from the data set WORK.SAMPLETEST.
+NOTE: The data set WORK.SAMPLETEST has 40 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+25
+26         Data Quest_3;
+27         set SampleTest;
+28         if Brand_test = 'FOLGERS' then Brand_F = 'FOLGERS';
+29         else if Brand_test='MAXWELL' then Brand_M='MAXWELL HOUSE';
+30         else if Brand_test='PRIVATE' then  Brand_P='PRIVATE LABEL';
+31         else if Brand_test='STARBUCKS' then Brand_S='STARBUCKS';
+32         else if Brand_test='EIGHT' then Brand_E='EIGHT O CLOCK';
+33         else if Brand_test='CHOCK' then Brand_C='CHOCK FULL O NUTS';
+34         else Brand_0='OTHERS';
+35         run;
+
+NOTE: There were 40 observations read from the data set WORK.SAMPLETEST.
+NOTE: The data set WORK.QUEST_3 has 40 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37         proc print data=Quest_3 (obs=10) ; run;
+
+NOTE: There were 10 observations read from the data set WORK.QUEST_3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38         proc freq data=Quest_3; table Brand_F Brand_M Brand_P Brand_S Brand_E Brand_0 Brand_C;run;
+NOTE: There were 40 observations read from the data set WORK.QUEST_3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39         options missing='';
+40         data q3_cat;
+41         set Quest_3;
+42         Brand7=catx("",Brand_F,Brand_M,Brand_P,Brand_S,Brand_E,Brand_C,Brand_0);
+43         run;
+
+NOTE: There were 40 observations read from the data set WORK.QUEST_3.
+NOTE: The data set WORK.Q3_CAT has 40 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+44         proc freq data=q3_cat; table Brand7;run;
+NOTE: There were 40 observations read from the data set WORK.Q3_CAT.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45

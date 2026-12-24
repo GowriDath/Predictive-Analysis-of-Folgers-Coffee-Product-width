@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-24T17:25:00Z",
+  "_captured_run_id": "r_5688cfb30f9b4c73a9f94ae652081210",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.REGRESSION4 has 52 observations and 9 variables.",
+    "NOTE: There were 52 observations read from the data set WORK.REGRESSION4.",
+    "NOTE: The data set WORK.REGRESSION5 has 52 observations and 12 variables.",
+    "NOTE: There were 52 observations read from the data set WORK.REGRESSION5."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
